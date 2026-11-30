@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Page</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <!-- Fonts and Colors -->
+  <style type="text/tailwindcss">
+    @import "tailwindcss";
+    @custom-variant hover (&:hover);
+
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+    @import url("https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&display=swap");
+
+    @theme {
+        --font-heading: "Syne", sans-serif;
+        --font-body: "Poppins", sans-serif;
+        --color-nexora-dark: #0f172a;
+        --color-nexora-primary: #059669;
+        --color-nexora-accent: #10b981;
+        --color-nexora-bg: #f8fafc;
+        --color-nexora-card: #ffffff;
+        --color-nexora-border: #e2e8f0;
+        --color-nexora-heading: #1e293b;
+        --color-nexora-text: #475569;
+        --color-nexora-muted: #94a3b8;
+        --color-nexora-success: #22c55e;
+        --color-nexora-warning: #f59e0b;
+        --color-nexora-danger: #ef4444;
+      }
+    </style>
+</head>
+
+<body class="font-body">
+
+  <!-- Top Menu Bar -->
+  <header class="relative z-[9999]">
+    <nav
+      class="absolute top-0 w-full py-4 px-12 flex items-center justify-between backdrop-blur-2 border-1 border-gray-300 max-md:px-5">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-2 text-nexora-dark flex-1">
+        <img class="w-8" src="images/logo.png" alt="Logo" />
+        <h2 class="font-[700] text-[1.3rem]">NEXORA</h2>
+      </div>
+
+      <!-- Menu Links and Mobile Side Menu -->
+      <div id="sideBar"
+        class="contents max-lg:block max-lg:fixed max-lg:top-0 max-lg:-right-full max-lg:w-90 max-sm:w-85 max-lg:min-h-screen max-lg:bg-nexora-bg max-lg:shadow-sm transition-[right] duration-500 ease-in-out">
+
+        <!-- Close Menu Icon -->
+        <div
+          class="hidden max-lg:block text-[1.8rem] absolute top-5 right-8 text-nexora-dark text-shadow-xs  hover:text-nexora-primary transition duration-300 ease cursor-pointer">
+          <i id="closeBtn" class="fa-solid fa-xmark"></i>
+        </div>
+
+        <ul
+          class="flex items-center justify-center gap-6 text-nexora-dark font-[500] text-[1rem] font-sans flex-1 max-lg:flex-col max-lg:mt-[7rem] max-lg:px-12">
+
+          <!-- Product Menu -->
+          <li class="relative group cursor-pointer max-lg:w-full">
+            <div
+              class="group-hover:text-nexora-primary flex items-center gap-1 max-lg:text-[1.3rem] max-lg:tracking-wide max-lg:justify-between">
+              <span>Product</span>
+              <i
+                class="fa-solid fa-chevron-down text-xs ml-[.1rem] pt-1 group-hover:rotate-180 transition duration-300 ease max-lg:text-[1.2rem] max-lg:ml-1"></i>
+            </div>
+
+            <div
+              class="absolute z-[100] left-5 top-7 w-60 flex items-start gap-2 flex-col rounded-xl p-2 bg-nexora-primary text-nexora-card border border-gray-300 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 ease-out max-lg:w-full max-lg:left-0">
+              <a href="#"
+                class="group/item w-full px-3 py-2 rounded-lg text-sm hover:text-white hover:bg-[#3bb68f] flex items-center justify-between border-b border-gray-300 hover:border-transparent transition duration-300 ease">
+                <span>Risk Monitoring</span>
+                <i class="fa-solid fa-chart-line group-hover/item:-rotate-40 transition duration-300 ease"></i>
+              </a>
+              <a href="#"
+                class="group/item w-full px-3 py-2 rounded-lg text-sm hover:text-white hover:bg-[#3bb68f] flex items-center justify-between border-b border-gray-300 hover:border-transparent transition duration-300 ease">
+                <span>Compliance Automation</span>
+                <i class="fa-solid fa-shield-halved group-hover/item:-rotate-40 transition duration-300 ease"></i>
+              </a>
+              <a href="#"
+                class="group/item w-full px-3 py-2 rounded-lg text-sm hover:text-white hover:bg-[#3bb68f] flex items-center justify-between border-b border-gray-300 hover:border-transparent transition duration-300 ease">
+                <span>Instant Alerts</span>
+                <i class="fa-regular fa-bell group-hover/item:-rotate-40 transition duration-300 ease"></i>
+              </a>
+              <a href="#"
+                class="group/item w-full px-3 py-2 rounded-lg text-sm hover:text-white hover:bg-[#3bb68f] flex items-center justify-between border-b border-gray-300 hover:border-transparent transition duration-300 ease">
+                <span>Actionable Insights</span>
+                <i class="fa-solid fa-chart-column group-hover/item:-rotate-40 transition duration-300 ease"></i>
+              </a>
+            </div>
+          </li>
+
+          <!-- Solutions Menu -->
+          <li class="relative group cursor-pointer max-lg:w-full">
+            <div
+              class="group-hover:text-nexora-primary flex items-center gap-1 max-lg:text-[1.3rem] max-lg:tracking-wide max-lg:justify-between">
+              <span>Solutions</span>
+              <i
+                class="fa-solid fa-chevron-down text-xs ml-[.1rem] pt-1 group-hover:rotate-180 transition duration-300 ease max-lg:text-[1.2rem] max-lg:ml-1"></i>
+            </div>
+
+            <div
+              class="absolute z-[100] left-5 top-7 w-60 flex items-start gap-2 flex-col rounded-xl p-2 bg-nexora-primary text-nexora-card border border-gray-300 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 ease-out max-lg:w-full max-lg:left-0">
+              <a href="#"
+                class="group/item w-full px-3 py-2 rounded-lg text-sm hover:text-white hover:bg-[#3bb68f] flex items-center justify-between border-b border-gray-300 hover:border-transparent transition duration-300 ease">
+                <span>FinTech & Banking</span>
+                <i class="fa-solid fa-building-columns group-hover/item:-rotate-40 transition duration-300 ease"></i>
+              </a>
+              <a href="#"
+                class="group/item w-full px-3 py-2 rounded-lg text-sm hover:text-white hover:bg-[#3bb68f] flex items-center justify-between border-b border-gray-300 hover:border-transparent transition duration-300 ease">
+                <span>Healthcare & Insurance</span>
+                <i class="fa-solid fa-heart-pulse group-hover/item:-rotate-40 transition duration-300 ease"></i>
+              </a>
+              <a href="#"
+                class="group/item w-full px-3 py-2 rounded-lg text-sm hover:text-white hover:bg-[#3bb68f] flex items-center justify-between border-b border-gray-300 hover:border-transparent transition duration-300 ease">
+                <span>Enterprise Risk</span>
+                <i class="fa-solid fa-building group-hover/item:-rotate-40 transition duration-300 ease"></i>
+              </a>
+              <a href="#"
+                class="group/item w-full px-3 py-2 rounded-lg text-sm hover:text-white hover:bg-[#3bb68f] flex items-center justify-between border-b border-gray-300 hover:border-transparent transition duration-300 ease">
+                <span>Legal & Compliance</span>
+                <i class="fa-solid fa-scale-balanced group-hover/item:-rotate-40 transition duration-300 ease"></i>
+              </a>
+            </div>
+          </li>
+
+          <!-- Resources Menu -->
+          <li class="relative group cursor-pointer max-lg:w-full">
+            <div
+              class="group-hover:text-nexora-primary flex items-center gap-1 max-lg:text-[1.3rem] max-lg:tracking-wide max-lg:justify-between">
+              <span>Resources</span>
+              <i
+                class="fa-solid fa-chevron-down text-xs ml-[.1rem] pt-1 group-hover:rotate-180 transition duration-300 ease max-lg:text-[1.2rem] max-lg:ml-1"></i>
+            </div>
+
+            <div
+              class="absolute z-[100] left-5 top-7 w-60 flex items-start gap-2 flex-col rounded-xl p-2 bg-nexora-primary text-nexora-card border border-gray-300 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 ease-out max-lg:w-full max-lg:left-0">
+              <a href="#"
+                class="group/item w-full px-3 py-2 rounded-lg text-sm hover:text-white hover:bg-[#3bb68f] flex items-center justify-between border-b border-gray-300 hover:border-transparent transition duration-300 ease">
+                <span>Documentation</span>
+                <i class="fa-solid fa-book-open group-hover/item:-rotate-40 transition duration-300 ease"></i>
+              </a>
+              <a href="#"
+                class="group/item w-full px-3 py-2 rounded-lg text-sm hover:text-white hover:bg-[#3bb68f] flex items-center justify-between border-b border-gray-300 hover:border-transparent transition duration-300 ease">
+                <span>Blog & Insights</span>
+                <i class="fa-solid fa-newspaper group-hover/item:-rotate-40 transition duration-300 ease"></i>
+              </a>
+              <a href="#"
+                class="group/item w-full px-3 py-2 rounded-lg text-sm hover:text-white hover:bg-[#3bb68f] flex items-center justify-between border-b border-gray-300 hover:border-transparent transition duration-300 ease">
+                <span>Case Studies</span>
+                <i class="fa-solid fa-chart-pie group-hover/item:-rotate-40 transition duration-300 ease"></i>
+              </a>
+              <a href="#"
+                class="group/item w-full px-3 py-2 rounded-lg text-sm hover:text-white hover:bg-[#3bb68f] flex items-center justify-between border-b border-gray-300 hover:border-transparent transition duration-300 ease">
+                <span>Help Center</span>
+                <i class="fa-solid fa-headset group-hover/item:-rotate-40 transition duration-300 ease"></i>
+              </a>
+            </div>
+          </li>
+
+          <!-- Pricing Page Link -->
+          <li class="max-lg:w-full">
+            <a href="#"
+              class="hover:text-nexora-primary max-lg:text-[1.3rem] max-lg:tracking-wide transition-colors">Pricing</a>
+          </li>
+        </ul>
+
+        <!-- Login and Start Buttons -->
+        <div
+          class="dropdown-toggle flex justify-end gap-4 max-lg:mt-8 font-sans flex-1 max-lg:mx-8 max-lg:flex-col max-lg:justify-center">
+          <a href="sign-In.html"
+            class="hover:bg-nexora-primary hover:text-nexora-card transition duration-300 ease py-[.5rem] px-[.9rem] rounded-full border-1 border-gray-200 bg-nexora-card text-nexora-dark text-[1rem] font-[500] tracking-normal max-lg:text-center">
+            Sig In
+            <i class="fa-solid fa-arrow-right-from-bracket ml-1 text-[1rem]"></i>
+          </a>
+          <a href="create-account.html"
+            class="bg-nexora-primary text-nexora-card transition duration-300 ease py-[.5rem] px-[.9rem] border-1 border-transparent rounded-full hover:border-1 hover:border-gray-200 hover:bg-nexora-card hover:text-nexora-dark text-[1rem] font-[500] tracking-normal text-center">Get
+            Started <i class="fa-solid fa-arrow-right ml-1 text-[1rem]"></i></a>
+        </div>
+
+      </div>
+
+      <!-- Open Menu Icon -->
+      <div
+        class="hidden max-lg:block text-[1.8rem] text-nexora-dark ext-shadow-xs hover:text-nexora-primary transition duration-300 ease cursor-pointer">
+        <i id="openBtn" class="fa-solid fa-bars-staggered"></i>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Page Content -->
+  <main>
+    <!-- Top Banner Section -->
+    <section id="hero"
+      class="min-h-screen bg-[linear-gradient(135deg,#f8fafc_55%,#31B88D)] pt-28 pb-16 px-12 max-md:px-5 max-md:pt-24 flex items-center overflow-x-hidden">
+      <div class="w-full max-w-7xl mx-auto flex items-center justify-between gap-10 max-lg:flex-col max-lg:items-start">
+
+        <!-- Left Text and Buttons -->
+        <div class="flex-1 max-w-xl max-lg:max-w-full">
+          <h1 class="text-nexora-heading font-bold text-[3.5rem] leading-[1.12] tracking-tight max-md:text-[2.3rem]">
+            Know Your <br />
+            Business Risk <br />
+            Before It Becomes <br />
+            a <span class="text-nexora-primary">Problem</span>
+          </h1>
+
+          <p class="mt-5 text-nexora-text text-[1.05rem] leading-relaxed max-w-lg max-md:text-[0.98rem]">
+            Real-time risk intelligence, automated monitoring, and actionable insights to keep your business secure and
+            compliant.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="mt-8 flex items-center gap-4 flex-wrap max-sm:flex-col max-sm:items-stretch">
+            <a href="create-account.html"
+              class="bg-nexora-primary text-nexora-card transition duration-300 ease py-[0.65rem] px-[1.25rem] border-1 border-transparent rounded-full hover:bg-nexora-accent hover:text-nexora-card active:bg-nexora-accent text-[1rem] font-[500] text-center">
+              Get Started Free
+              <i class="fa-solid fa-arrow-right ml-1.5 text-[0.95rem]"></i>
+            </a>
+
+            <a href="#"
+              class="group flex items-center justify-center gap-2 bg-nexora-card text-nexora-dark transition duration-300 ease py-[0.65rem] px-[1.25rem] border-1 border-nexora-border rounded-full hover:bg-nexora-primary hover:text-nexora-card hover:border-transparent active:bg-nexora-primary active:text-nexora-card text-[1rem] font-[500] text-center">
+              <i class="fa-regular fa-circle-play text-nexora-primary text-[1.1rem] group-hover:text-nexora-card transition duration-300 ease animate-pulse"></i>
+              Watch Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Side Image -->
+        <div class="flex-1 w-full max-w-2xl flex items-center justify-center">
+          <img src="images/hero image.png" alt="Risk Overview Preview"
+            class="w-full h-auto object-contain rounded-2xl border-1 border-nexora-border bg-nexora-card shadow-sm" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Company Stats Bar -->
+    <section class="py-10 px-12 max-md:px-5 bg-nexora-bg">
+      <div
+        class="w-full max-w-7xl mx-auto bg-nexora-card border-1 border-nexora-border rounded-2xl p-6 max-sm:p-4 shadow-sm flex items-center justify-between gap-6 max-lg:flex-wrap max-sm:flex-col max-sm:items-start">
+
+        <!-- Stat 1 -->
+        <div
+          class="flex-1 min-w-[200px] max-sm:w-full flex items-center gap-3.5 border-r border-nexora-border pr-4 max-lg:border-none max-lg:pr-0">
+          <div
+            class="w-11 h-11 rounded-xl bg-nexora-bg border-1 border-nexora-border flex items-center justify-center shrink-0 text-nexora-primary text-[1.15rem]">
+            <i class="fa-solid fa-shield-halved animate-pulse"></i>
+          </div>
+          <div>
+            <p class="text-nexora-heading font-semibold text-[0.95rem] leading-snug">Trusted by</p>
+            <p class="text-nexora-text text-sm">1,000+ Businesses</p>
+          </div>
+        </div>
+
+        <!-- Stat 2 -->
+        <div
+          class="flex-1 min-w-[200px] max-sm:w-full flex items-center gap-3.5 border-r border-nexora-border pr-4 max-lg:border-none max-lg:pr-0">
+          <div
+            class="w-11 h-11 rounded-xl bg-nexora-bg border-1 border-nexora-border flex items-center justify-center shrink-0 text-nexora-primary text-[1.15rem]">
+            <i class="fa-solid fa-globe animate-pulse"></i>
+          </div>
+          <div>
+            <p class="text-nexora-heading font-semibold text-[0.95rem] leading-snug">Monitor Across</p>
+            <p class="text-nexora-text text-sm">50+ Countries</p>
+          </div>
+        </div>
+
+        <!-- Stat 3 -->
+        <div
+          class="flex-1 min-w-[200px] max-sm:w-full flex items-center gap-3.5 border-r border-nexora-border pr-4 max-lg:border-none max-lg:pr-0">
+          <div
+            class="w-11 h-11 rounded-xl bg-nexora-bg border-1 border-nexora-border flex items-center justify-center shrink-0 text-nexora-primary text-[1.15rem]">
+            <i class="fa-solid fa-bolt animate-pulse"></i>
+          </div>
+          <div>
+            <p class="text-nexora-heading font-semibold text-[0.95rem] leading-snug">Real-Time</p>
+            <p class="text-nexora-text text-sm">Risk Intelligence</p>
+          </div>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="flex-1 min-w-[200px] max-sm:w-full flex items-center gap-3.5">
+          <div
+            class="w-11 h-11 rounded-xl bg-nexora-bg border-1 border-nexora-border flex items-center justify-center shrink-0 text-nexora-primary text-[1.15rem]">
+            <i class="fa-solid fa-chart-simple animate-pulse"></i>
+          </div>
+          <div>
+            <p class="text-nexora-heading font-semibold text-[0.95rem] leading-snug">99.9% Uptime</p>
+            <p class="text-nexora-text text-sm">Enterprise SLA</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Main Features Section -->
+    <section class="pt-6 pb-20 px-12 max-md:px-5 bg-nexora-bg">
+      <div class="w-full max-w-7xl mx-auto">
+
+        <!-- Title -->
+        <div class="text-center mb-10">
+          <h2 class="text-nexora-heading font-bold text-[1.85rem] max-md:text-[1.45rem] tracking-tight">
+            Powerful Features for a Safer, More Compliant Business
+          </h2>
+        </div>
+
+        <!-- Feature Boxes -->
+        <div class="flex items-stretch justify-between gap-5 max-lg:flex-wrap max-sm:flex-col">
+
+          <!-- Box 1 -->
+          <div
+            class="flex-1 min-w-[240px] max-sm:w-full bg-nexora-card border-1 border-nexora-border rounded-2xl p-5 shadow-sm hover:border-nexora-primary transition duration-300 ease flex items-start gap-3.5">
+            <div
+              class="w-11 h-11 rounded-xl bg-nexora-bg border-1 border-nexora-border flex items-center justify-center shrink-0 text-nexora-primary text-[1.1rem]">
+              <i class="fa-solid fa-chart-line animate-pulse"></i>
+            </div>
+            <div>
+              <h3 class="text-nexora-heading font-semibold text-[1rem] leading-snug">Advanced Risk Monitoring</h3>
+              <p class="text-nexora-text text-sm mt-1.5 leading-relaxed">
+                Detect emerging risks before they escalate.
+              </p>
+            </div>
+          </div>
+
+          <!-- Box 2 -->
+          <div
+            class="flex-1 min-w-[240px] max-sm:w-full bg-nexora-card border-1 border-nexora-border rounded-2xl p-5 shadow-sm hover:border-nexora-primary transition duration-300 ease flex items-start gap-3.5">
+            <div
+              class="w-11 h-11 rounded-xl bg-nexora-bg border-1 border-nexora-border flex items-center justify-center shrink-0 text-nexora-primary text-[1.1rem]">
+              <i class="fa-solid fa-circle-check animate-pulse"></i>
+            </div>
+            <div>
+              <h3 class="text-nexora-heading font-semibold text-[1rem] leading-snug">Compliance Ready</h3>
+              <p class="text-nexora-text text-sm mt-1.5 leading-relaxed">
+                Stay compliant with global regulations.
+              </p>
+            </div>
+          </div>
+
+          <!-- Box 3 -->
+          <div
+            class="flex-1 min-w-[240px] max-sm:w-full bg-nexora-card border-1 border-nexora-border rounded-2xl p-5 shadow-sm hover:border-nexora-primary transition duration-300 ease flex items-start gap-3.5">
+            <div
+              class="w-11 h-11 rounded-xl bg-nexora-bg border-1 border-nexora-border flex items-center justify-center shrink-0 text-nexora-primary text-[1.1rem]">
+              <i class="fa-solid fa-bolt animate-pulse"></i>
+            </div>
+            <div>
+              <h3 class="text-nexora-heading font-semibold text-[1rem] leading-snug">Instant Alerts</h3>
+              <p class="text-nexora-text text-sm mt-1.5 leading-relaxed">
+                Get notified in real-time about critical risks.
+              </p>
+            </div>
+          </div>
+
+          <!-- Box 4 -->
+          <div
+            class="flex-1 min-w-[240px] max-sm:w-full bg-nexora-card border-1 border-nexora-border rounded-2xl p-5 shadow-sm hover:border-nexora-primary transition duration-300 ease flex items-start gap-3.5">
+            <div
+              class="w-11 h-11 rounded-xl bg-nexora-bg border-1 border-nexora-border flex items-center justify-center shrink-0 text-nexora-primary text-[1.1rem]">
+              <i class="fa-solid fa-chart-column animate-pulse"></i>
+            </div>
+            <div>
+              <h3 class="text-nexora-heading font-semibold text-[1rem] leading-snug">Actionable Insights</h3>
+              <p class="text-nexora-text text-sm mt-1.5 leading-relaxed">
+                Make data-driven decisions with confidence.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- JavaScript File -->
+  <script src="script.js"></script>
+</body>
+
+</html>

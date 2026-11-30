@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+    <!-- Fonts and Colors -->
+    <style type="text/tailwindcss">
+        @import "tailwindcss";
+        @custom-variant hover (&:hover);
+
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+        @import url("https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&display=swap");
+
+        @theme {
+            --font-heading: "Syne", sans-serif;
+            --font-body: "Poppins", sans-serif;
+
+            --color-nexora-dark: #0f172a;
+            --color-nexora-primary: #059669;
+            --color-nexora-accent: #10b981;
+            --color-nexora-bg: #f8fafc;
+            --color-nexora-card: #ffffff;
+            --color-nexora-border: #e2e8f0;
+            --color-nexora-heading: #1e293b;
+            --color-nexora-text: #475569;
+            --color-nexora-muted: #94a3b8;
+            --color-nexora-success: #22c55e;
+            --color-nexora-warning: #f59e0b;
+            --color-nexora-danger: #ef4444;
+        }
+    </style>
+</head>
+
+<body class="select-none font-body">
+   <!-- Loader -->
+    <div id="loader"
+        class="fixed inset-0 flex flex-col gap-3 items-center justify-center z-[9999] bg-nexora-dark transition-opacity duration-700 ease-in-out">
+        <div
+            class="w-15 h-15 border-5 border-nexora-muted border-t-nexora-primary rounded-full shadow-sm shadow-nexora-primary animate-spin">
+        </div>
+        <div class="text-nexora-card text-[1.1rem] font-bold tracking-wider animate-pulse">PLease wait..</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="flex items-start justify-between max-lg:justify-center max-lg:flex-col max-lg:gap-8 min-h-screen xl:h-screen xl:overflow-hidden px-30 max-xl:px-10 max-md:px-4 py-10 max-md:py-6 bg-[url('images/sign-in-bg.jfif')] bg-center bg-no-repeat bg-cover">
+
+        <!-- Left Content -->
+        <div class="flex-1 max-lg:flex-none max-lg:w-full">
+
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-2 text-nexora-dark flex-1 mb-14">
+                <img class="w-9" src="images/logo.png" alt="Logo" />
+                <h2 class="font-[700] text-[1.9rem] tracking-wide">NEXORA</h2>
+            </div>
+
+            <!-- Title -->
+            <div class="text-nexora-dark font-heading mb-1 max-md:mb-6 max-lg:text-center">
+                <h1 class="text-[2.9rem] max-lg:text-[2.5rem] max-md:text-[2.2rem] font-bold mb-2">
+                    Get Started Today
+                </h1>
+
+                <p class="text-[1.3rem] max-md:text-[1rem] tracking-wide font-[400] ml-1">
+                    Create your account to unlock <br>
+                    powerful risk intelligence tools.
+                </p>
+            </div>
+
+            <!-- Illustration -->
+            <div class="max-lg:flex max-lg:justify-center">
+                <img src="images/create-account.png" alt="lock" class="w-[28rem] max-lg:w-72 max-sm:hidden">
+            </div>
+
+        </div>
+
+        <!-- Right Content -->
+        <div class="flex-1 flex flex-col items-end lg:self-center max-lg:items-center max-lg:mt-0">
+
+            <!-- Form Card -->
+            <div class="bg-nexora-card px-10 py-4 max-md:px-5 max-md:py-5 rounded-2xl shadow-xl w-[32rem] max-lg:w-full max-lg:max-w-md flex flex-col justify-start items-start">
+
+                <!-- Title -->
+                <div class="text-nexora-dark">
+                    <h2 class="text-[1.8rem] font-bold mb-1">Create Account</h2>
+                    <p class="text-[0.9rem] text-gray-500 font-[400] mb-3">
+                        Fill in the details bellow to get started
+                    </p>
+                </div>
+
+                <form id="form" novalidate class="w-full">
+
+                    <!-- Username Input -->
+                    <div class="flex items-center gap-3 w-full border border-gray-200 rounded-lg px-3 py-2.5 focus-within:border-nexora-primary transition">
+                        <i class="fa-regular fa-user w-5 text-center text-[1.1rem] text-gray-500"></i>
+
+                        <input type="text" name="text" autocomplete="text" placeholder="Full Name" id="userName"
+                            required class="w-full outline-none text-[0.95rem] placeholder:text-[0.95rem] placeholder:text-gray-400">
+                    </div>
+
+                    <div id="usernameMsg" class="hidden ml-1 text-xs text-red-500 mt-0.5 transition duration-300 starting:opacity-0 starting:-translate-y-1">
+                        Username must be at least 3 characters long.
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="flex items-center gap-3 w-full mt-3 border border-gray-200 rounded-lg px-3 py-2.5 focus-within:border-nexora-primary transition">
+                        <i class="fa-regular fa-envelope w-5 text-center text-[1.1rem] text-gray-500"></i>
+
+                        <input type="email" name="email" autocomplete="email" placeholder="Work Email" id="userEmail"
+                            required class="w-full outline-none text-[0.95rem] placeholder:text-[0.95rem] placeholder:text-gray-400">
+                    </div>
+
+                    <div id="emailMsg" class="hidden ml-1 text-xs text-red-500 mt-0.5 transition duration-300 starting:opacity-0 starting:-translate-y-1">
+                        Please enter a valid email address.
+                    </div>
+
+                    <!-- Company Input -->
+                    <div class="flex items-center gap-3 w-full mt-3 border border-gray-200 rounded-lg px-3 py-2.5 focus-within:border-nexora-primary transition">
+                        <i class="fa-regular fa-building w-5 text-center text-[1.1rem] text-gray-500"></i>
+
+                        <input type="text" name="text" autocomplete="text" placeholder="Company Name" id="userCompany"
+                            required class="w-full outline-none text-[0.95rem] placeholder:text-[0.95rem] placeholder:text-gray-400">
+                    </div>
+
+                    <div id="companyMsg" class="hidden ml-1 text-xs text-red-500 mt-0.5 transition duration-300 starting:opacity-0 starting:-translate-y-1">
+                        Company name must be at least 2 characters long.
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="flex items-center gap-3 w-full mt-3 border border-gray-200 rounded-lg px-3 py-2.5 focus-within:border-nexora-primary transition">
+                        <i class="ri-lock-line w-5 text-center text-[1.1rem] text-gray-500"></i>
+
+                        <input type="password" name="password" autocomplete="current-password" placeholder="Password"
+                            id="userPass" required
+                            class="w-full outline-none text-[0.95rem] placeholder:text-[0.95rem] placeholder:text-gray-400">
+
+                        <i id="eyeOpen" class="fa-regular fa-eye text-[1.1rem] hidden! text-gray-500 mr-1 cursor-pointer hover:text-nexora-primary transition"></i>
+
+                        <i id="eyeClose" class="fa-regular fa-eye-slash text-[1.1rem] text-gray-500 mr-1 cursor-pointer hover:text-nexora-primary transition"></i>
+                    </div>
+
+                    <div id="passMsg" class="hidden ml-1 text-xs text-red-500 mt-0.5 transition duration-300 starting:opacity-0 starting:-translate-y-1">
+                        password must be at least 8 characters.
+                    </div>
+
+                    <!-- Sign In Button -->
+                    <button type="submit"
+                        class="w-full mt-4 py-2 rounded-lg bg-[#0d8a76] text-white font-semibold flex items-center justify-center gap-2 hover:bg-[#0b7a69] transition duration-300 cursor-pointer">
+                        Create Account <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <!-- Or Divider -->
+                <div class="flex items-center gap-3 w-full my-3">
+                    <span class="flex-1 h-px bg-gray-300"></span>
+                    <p class="text-sm text-gray-500">or</p>
+                    <span class="flex-1 h-px bg-gray-300"></span>
+                </div>
+
+                <!-- Continue with Google -->
+                <a href="#" id="googleBtn"
+                    class="w-full flex items-center justify-center gap-2 border border-gray-300 rounded-lg py-2 font-medium text-nexora-dark hover:bg-gray-50 transition duration-300">
+
+                    <img src="images/google icon.png" alt="google-icon" class="w-6">
+                    <p>Sign up with Google</p>
+                </a>
+
+                <!-- Terms & Condition -->
+                <p class="w-full text-center text-xs text-gray-500 mt-3">
+                    By creating an account, you agree to our
+                    <a href="#" class="font-semibold text-[#0d8a76] hover:underline">Terms of Service</a>
+                    and
+                    <a href="#" class="font-semibold text-[#0d8a76] hover:underline">Privacy Policy.</a>
+                </p>
+
+                <!-- Already have an account -->
+                <p class="w-full text-center text-xs text-gray-500 mt-3">
+                    Already have an account?
+                    <a href="sign-In.html" class="font-semibold text-[#0d8a76] hover:underline">Sign in</a>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="create-account.js"></script>
+    <script type="module" src="firebase-2.js"></script>
+
+</body>
+</html>
