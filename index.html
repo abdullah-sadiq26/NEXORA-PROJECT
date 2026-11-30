@@ -39,6 +39,14 @@
 </head>
 
 <body class="font-body">
+  <!-- Loader -->
+  <div id="loader"
+    class="fixed inset-0 flex flex-col gap-3 items-center justify-center z-[9999] bg-nexora-dark transition-opacity duration-700 ease-in-out">
+    <div
+      class="w-15 h-15 border-5 border-nexora-muted border-t-nexora-primary rounded-full shadow-sm shadow-nexora-primary animate-spin">
+    </div>
+    <div class="text-nexora-card text-[1.1rem] font-bold tracking-wider animate-pulse">PLease wait..</div>
+  </div>
 
   <!-- Top Menu Bar -->
   <header class="relative z-[9999]">
@@ -226,7 +234,8 @@
 
             <a href="#"
               class="group flex items-center justify-center gap-2 bg-nexora-card text-nexora-dark transition duration-300 ease py-[0.65rem] px-[1.25rem] border-1 border-nexora-border rounded-full hover:bg-nexora-primary hover:text-nexora-card hover:border-transparent active:bg-nexora-primary active:text-nexora-card text-[1rem] font-[500] text-center">
-              <i class="fa-regular fa-circle-play text-nexora-primary text-[1.1rem] group-hover:text-nexora-card transition duration-300 ease animate-pulse"></i>
+              <i
+                class="fa-regular fa-circle-play text-nexora-primary text-[1.1rem] group-hover:text-nexora-card transition duration-300 ease animate-pulse"></i>
               Watch Demo
             </a>
           </div>
