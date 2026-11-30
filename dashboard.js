@@ -46,11 +46,13 @@ window.addEventListener("load", () => {
     setTimeout(() => {
         loader.classList.add("opacity-0", "pointer-events-none");
         document.body.classList.remove("overflow-hidden");
+
+        initChart();
     }, 3000);
 });
 
-
-  Chart.defaults.font.family = 'Poppins, sans-serif';
+const initChart = () => {
+    Chart.defaults.font.family = 'Poppins, sans-serif';
     Chart.defaults.font.size = 12;
     Chart.defaults.color = '#64748b';
 
@@ -76,6 +78,7 @@ window.addEventListener("load", () => {
         },
         options: {
             maintainAspectRatio: false,
+
             layout: { padding: { top: 4, right: 8 } },
             plugins: { legend: { display: false } },
             scales: {
@@ -84,3 +87,4 @@ window.addEventListener("load", () => {
             }
         }
     });
+}
