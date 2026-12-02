@@ -1,12 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NEXORA - Dashboard</title>
+    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon" />
+
     <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.53.0/tabler-icons-200.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.53.0/tabler-icons-200.min.css" />
 
     <!-- Icons -->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
@@ -19,475 +20,441 @@
 
     <!-- Fonts and Colors -->
     <style type="text/tailwindcss">
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&display=swap");
+      @import "tailwindcss";
+      @custom-variant hover (&:hover);
 
-        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
-                @import url("https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&display=swap");
-        @import "tailwindcss";
-        @custom-variant hover (&:hover);
+      @theme {
+        --font-heading: "Syne", sans-serif;
+        --font-body: "Poppins", sans-serif;
 
-        @theme {
-            --font-heading: "Syne", sans-serif;
-            --font-body: "Poppins", sans-serif;
+        --color-nexora-dark: #0f172a;
+        --color-nexora-primary: #059669;
+        --color-nexora-accent: #10b981;
+        --color-nexora-bg: #f8fafc;
+        --color-nexora-card: #ffffff;
+        --color-nexora-border: #e2e8f0;
+        --color-nexora-heading: #1e293b;
+        --color-nexora-text: #475569;
+        --color-nexora-muted: #59976c;
+        --color-nexora-success: #17ac4d;
+        --color-nexora-warning: #f59e0b;
+        --color-nexora-danger: #ef4444;
+      }
 
-            --color-nexora-dark: #0f172a;
-            --color-nexora-primary: #059669;
-            --color-nexora-accent: #10b981;
-            --color-nexora-bg: #f8fafc;
-            --color-nexora-card: #ffffff;
-            --color-nexora-border: #e2e8f0;
-            --color-nexora-heading: #1e293b;
-            --color-nexora-text: #475569;
-            --color-nexora-muted: #59976C;
-            --color-nexora-success: #17AC4D;
-            --color-nexora-warning: #f59e0b;
-            --color-nexora-danger: #ef4444;
-        }
+      .css-before {
+        position: relative;
+        font-size: 0.95rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: start;
+        gap: 0.65rem;
+        padding: 0.65rem 0.75rem 0.65rem 1rem;
+        cursor: pointer;
+        transition: color 0.25s ease;
+      }
 
-        .css-before {
-            position: relative;
-            font-size: 0.95rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            justify-content: start;
-            gap: 0.65rem;
-            padding: 0.65rem 0.75rem 0.65rem 1rem;
-            cursor: pointer;
-            transition: color 0.25s ease;
-        }
+      .css-before::before {
+        z-index: -1;
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 95%;
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+        opacity: 0;
+        transform: translateX(-6px);
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease;
+      }
 
-        .css-before::before {
-            z-index: -1;
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            width: 95%;
-            border-top-right-radius: 10px;
-            border-bottom-right-radius: 10px;
-            opacity: 0;
-            transform: translateX(-6px);
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
+      .css-before:not(.active):hover::before {
+        opacity: 1;
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(0);
+      }
 
-        .css-before:not(.active):hover::before {
-            opacity: 1;
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateX(0);
-        }
-
-        .css-before.active::before {
-            opacity: 1;
-            background: var(--color-nexora-primary);
-            transform: translateX(0);
-        }
+      .css-before.active::before {
+        opacity: 1;
+        background: var(--color-nexora-primary);
+        transform: translateX(0);
+      }
     </style>
-</head>
+  </head>
 
-<body class="select-none text-nexora-card font-body bg-nexora-bg">
+  <body class="select-none text-nexora-card font-body bg-nexora-bg">
     <!-- Loader -->
-    <div id="loader"
-        class="fixed inset-0 flex flex-col gap-3 items-center justify-center z-[9999] bg-nexora-dark transition-opacity duration-700 ease-in-out">
-        <div
-            class="w-15 h-15 border-5 border-nexora-muted border-t-nexora-primary rounded-full shadow-sm shadow-nexora-primary animate-spin">
-        </div>
-        <div class="text-nexora-card text-[1.1rem] font-bold tracking-wider animate-pulse">PLease wait..</div>
+    <div id="loader" class="fixed inset-0 flex flex-col gap-3 items-center justify-center z-[9999] bg-nexora-dark transition-opacity duration-700 ease-in-out">
+      <div class="w-15 h-15 border-5 border-nexora-muted border-t-nexora-primary rounded-full shadow-sm shadow-nexora-primary animate-spin"></div>
+      <div class="text-nexora-card text-[1.1rem] font-bold tracking-wider animate-pulse">PLease wait..</div>
     </div>
 
     <!-- Mobile Top Bar -->
-    <header
-        class="md:hidden fixed top-0 left-0 right-0 h-14 bg-nexora-dark flex items-center justify-between px-4 z-[998] border-b border-white/10">
-        <div class="flex items-center gap-2.5">
-            <img class="w-7" src="images/logo.png" alt="Logo" />
-            <h2 class="font-[600] text-[1.2rem] tracking-wide text-nexora-card">NEXORA</h2>
-        </div>
-        <button id="menuToggleBtn" type="button" aria-label="Toggle Sidebar"
-            class="text-white text-xl p-1.5 rounded-lg hover:text-nexora-primary cursor-pointer transition">
-            <i class="fa-solid fa-bars-staggered"></i>
-        </button>
+    <header class="md:hidden fixed top-0 left-0 right-0 h-14 bg-nexora-dark flex items-center justify-between px-4 z-[998] border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <img class="w-7" src="images/logo.png" alt="Logo" />
+        <h2 class="font-[600] text-[1.2rem] tracking-wide text-nexora-card">NEXORA</h2>
+      </div>
+      <button id="menuToggleBtn" type="button" aria-label="Toggle Sidebar" class="text-white text-xl p-1.5 rounded-lg hover:text-nexora-primary cursor-pointer transition">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </button>
     </header>
 
     <!-- Backdrop for Mobile Drawer -->
     <div id="sidebarBackdrop" class="md:hidden fixed inset-0 bg-black/50 hidden z-[998]"></div>
 
     <!-- Responsive Sidebar -->
-    <aside id="sidebar"
-        class="bg-nexora-dark w-[240px] h-dvh fixed top-0 left-0 z-[999] -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col justify-between pb-3">
-        <div>
-            <!-- Brand Logo -->
-            <div class="flex items-center justify-between gap-2.5 mb-6 py-4 px-4">
-                <div class="flex items-center gap-2.5">
-                    <img class="w-7" src="images/logo.png" alt="Logo" />
-                    <h2 class="font-[600] text-[1.35rem] tracking-wide text-nexora-card">NEXORA</h2>
-                </div>
-                <button id="closeSidebarBtn" type="button" aria-label="Close Sidebar"
-                    class="md:hidden text-slate-300 hover:text-white text-lg p-1">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Navigation Links -->
-            <ul class="flex flex-col gap-2">
-                <a href="##">
-                    <li class="active css-before mr-3">
-                        <i class="ti ti-home-stats text-[1.1rem] [-webkit-text-stroke:0.9px_currentColor]"></i>
-                        <span>Overview</span>
-                    </li>
-                </a>
-
-                <a href="##">
-                    <li class="css-before mr-3">
-                        <i class="ti ti-file-search text-[1.1rem] [-webkit-text-stroke:0.9px_currentColor]"></i>
-                        <span>Screening</span>
-                    </li>
-                </a>
-
-                <a href="##">
-                    <li class="css-before mr-3">
-                        <i class="ti ti-eye text-[1.1rem] [-webkit-text-stroke:0.9px_currentColor]"></i>
-                        <span>Watchlist</span>
-                    </li>
-                </a>
-
-                <a href="##">
-                    <li class="css-before justify-between pr-3 mr-3">
-                        <span class="relative flex items-center gap-[0.65rem]">
-                            <i class="ti ti-bell text-[1.1rem] [-webkit-text-stroke:0.9px_currentColor]"></i>
-                            <span>Alerts</span>
-                        </span>
-                        <span
-                            class="absolute right-6 text-[0.75rem] font-medium bg-nexora-danger text-white px-[6px] rounded-full">3</span>
-                    </li>
-                </a>
-
-                <a href="##">
-                    <li class="css-before mr-3">
-                        <i class="ti ti-file-description text-[1.1rem] [-webkit-text-stroke:0.9px_currentColor]"></i>
-                        <span>Reports</span>
-                    </li>
-                </a>
-
-                <a href="##">
-                    <li class="css-before mr-3">
-                        <i class="ti ti-settings text-[1.1rem] [-webkit-text-stroke:0.9px_currentColor]"></i>
-                        <span>Settings</span>
-                    </li>
-                </a>
-            </ul>
+    <aside
+      id="sidebar"
+      class="bg-nexora-dark w-[240px] h-dvh fixed top-0 left-0 z-[999] -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col justify-between pb-3">
+      <div>
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between gap-2.5 mb-6 py-4 px-4">
+          <div class="flex items-center gap-2.5">
+            <img class="w-7" src="images/logo.png" alt="Logo" />
+            <h2 class="font-[600] text-[1.35rem] tracking-wide text-nexora-card">NEXORA</h2>
+          </div>
+          <button id="closeSidebarBtn" type="button" aria-label="Close Sidebar" class="md:hidden text-slate-300 hover:text-white text-lg p-1">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
 
-        <!-- Help Card -->
-        <div class="w-[216px] mx-auto flex flex-col gap-2.5 items-center justify-center p-3 rounded-xl bg-white/10">
-            <span class="w-full flex justify-between gap-2 font-bold text-[0.95rem]">
-                <h2>Need Help?</h2>
-                <i class="ri-customer-service-2-line mb-[3px] text-[1rem] text-nexora-muted"></i>
-            </span>
-            <a href="##"
-                class="hover:text-[#8dc79b] text-nexora-muted w-full flex justify-between gap-2 font-medium text-[0.85rem] transition duration-300 ease">
-                Contact Support <i class="fa-solid fa-arrow-right"></i>
-            </a>
-        </div>
+        <!-- Navigation Links -->
+        <ul class="flex flex-col gap-2">
+          <a href="##">
+            <li class="active css-before mr-3">
+              <i class="ti ti-home-stats text-[1.1rem] [-webkit-text-stroke:0.9px_currentColor]"></i>
+              <span>Overview</span>
+            </li>
+          </a>
+
+          <a href="##">
+            <li class="css-before mr-3">
+              <i class="ti ti-file-search text-[1.1rem] [-webkit-text-stroke:0.9px_currentColor]"></i>
+              <span>Screening</span>
+            </li>
+          </a>
+
+          <a href="##">
+            <li class="css-before mr-3">
+              <i class="ti ti-eye text-[1.1rem] [-webkit-text-stroke:0.9px_currentColor]"></i>
+              <span>Watchlist</span>
+            </li>
+          </a>
+
+          <a href="##">
+            <li class="css-before justify-between pr-3 mr-3">
+              <span class="relative flex items-center gap-[0.65rem]">
+                <i class="ti ti-bell text-[1.1rem] [-webkit-text-stroke:0.9px_currentColor]"></i>
+                <span>Alerts</span>
+              </span>
+              <span class="absolute right-6 text-[0.75rem] font-medium bg-nexora-danger text-white px-[6px] rounded-full">3</span>
+            </li>
+          </a>
+
+          <a href="##">
+            <li class="css-before mr-3">
+              <i class="ti ti-file-description text-[1.1rem] [-webkit-text-stroke:0.9px_currentColor]"></i>
+              <span>Reports</span>
+            </li>
+          </a>
+
+          <a href="##">
+            <li class="css-before mr-3">
+              <i class="ti ti-settings text-[1.1rem] [-webkit-text-stroke:0.9px_currentColor]"></i>
+              <span>Settings</span>
+            </li>
+          </a>
+        </ul>
+      </div>
+
+      <!-- Help Card -->
+      <div class="w-[216px] mx-auto flex flex-col gap-2.5 items-center justify-center p-3 rounded-xl bg-white/10">
+        <span class="w-full flex justify-between gap-2 font-bold text-[0.95rem]">
+          <h2>Need Help?</h2>
+          <i class="ri-customer-service-2-line mb-[3px] text-[1rem] text-nexora-muted"></i>
+        </span>
+        <a href="##" class="hover:text-[#8dc79b] text-nexora-muted w-full flex justify-between gap-2 font-medium text-[0.85rem] transition duration-300 ease">
+          Contact Support
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
     </aside>
-
 
     <!-- Main -->
     <div class="ml-[240px] h-dvh overflow-hidden flex flex-col text-nexora-dark max-md:ml-0 max-md:pt-14">
-
-        <!-- Main header (fixed) -->
-        <div
-            class="shrink-0 flex items-center justify-between gap-4 px-5 py-3 bg-nexora-card border-b border-nexora-border max-md:px-4">
-            <!-- Search input -->
-            <div class="relative w-full max-w-[460px]">
-                <i
-                    class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[0.85rem] text-nexora-heading"></i>
-                <input type="search" placeholder="Search for entities, companies, or keyword..."
-                    class="w-full h-10 pl-10 pr-4 rounded-xl border border-transparent bg-[#f1f5f9] text-[0.82rem] font-medium text-nexora-heading placeholder:text-nexora-heading/80 placeholder:font-medium outline-none transition focus:bg-white focus:border-nexora-primary focus:ring-2 focus:ring-nexora-primary/15">
-            </div>
-
-            <!-- notification & profile -->
-            <div class="flex items-center gap-5 shrink-0">
-                <span
-                    class="cursor-pointer bg-gray-200 rounded-full w-9 h-9 flex items-center justify-center text-nexora-heading hover:text-nexora-primary transition">
-                    <i class="ti ti-bell text-[1.3rem] [-webkit-text-stroke:0.7px_currentColor]"></i>
-                </span>
-
-                <span class="relative cursor-pointer">
-                    <div
-                        class="w-9 h-9 rounded-full bg-[#0f766e] flex items-center justify-center pt-[1px] hover:opacity-90 transition">
-                        <span class="text-white text-[0.8rem] font-semibold tracking-wide">AB</span>
-                    </div>
-                </span>
-            </div>
+      <!-- Main header (fixed) -->
+      <div class="shrink-0 flex items-center justify-between gap-4 px-5 py-3 bg-nexora-card border-b border-nexora-border max-md:px-4">
+        <!-- Search input -->
+        <div class="relative w-full max-w-[460px]">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[0.85rem] text-nexora-heading"></i>
+          <input
+            type="search"
+            placeholder="Search for entities, companies, or keyword..."
+            class="w-full h-10 pl-10 pr-4 rounded-xl border border-transparent bg-[#f1f5f9] text-[0.82rem] font-medium text-nexora-heading placeholder:text-nexora-heading/80 placeholder:font-medium outline-none transition focus:bg-white focus:border-nexora-primary focus:ring-2 focus:ring-nexora-primary/15" />
         </div>
 
-        <!-- Main Container (yahi scroll hota hai, scrollbar hidden) -->
-        <div
-            class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-4 px-5 pt-4 pb-4 max-md:px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <!-- notification & profile -->
+        <div class="flex items-center gap-5 shrink-0">
+          <span class="cursor-pointer bg-gray-200 rounded-full w-9 h-9 flex items-center justify-center text-nexora-heading hover:text-nexora-primary transition">
+            <i class="ti ti-bell text-[1.3rem] [-webkit-text-stroke:0.7px_currentColor]"></i>
+          </span>
 
-            <!-- Title -->
-            <div class="shrink-0 text-nexora-dark">
-                <h1 class="text-[1.6rem] leading-tight font-[600] font-body">Welcome back, Abdullah!</h1>
-                <p class="ml-[2px] mt-0.5 font-[400] text-[0.9rem] text-nexora-text">Here's what's happening with your
-                    risk monitoring today.</p>
+          <span class="relative cursor-pointer">
+            <div class="w-9 h-9 rounded-full bg-[#0f766e] flex items-center justify-center pt-[1px] hover:opacity-90 transition">
+              <span class="text-white text-[0.8rem] font-semibold tracking-wide">AB</span>
             </div>
-
-            <!-- Four cards -->
-            <div class="shrink-0 flex flex-nowrap gap-4 max-lg:flex-wrap">
-                <!-- card 1 -->
-                <div
-                    class="flex-1 min-w-0 basis-0 max-lg:basis-[calc(50%-0.5rem)] max-sm:basis-full bg-nexora-card shadow-md px-4 py-3 rounded-xl">
-                    <span class="flex items-center gap-2">
-                        <i
-                            class="ri-shield-check-fill bg-green-100 text-nexora-success text-[1.2rem] w-9 h-9 shrink-0 flex items-center justify-center rounded-full"></i>
-                        <h3 class="font-[500] text-[.8rem]">Monitored Entities</h3>
-                    </span>
-                    <span class="flex flex-col ml-[2.9rem] -mt-1">
-                        <strong class="leading-6 tracking-wider text-[1.3rem]">1,248</strong>
-                        <small class="leading-5 tracking-wide text-[.8rem] text-green-500 font-[600]"><i
-                                class="fa-solid fa-arrow-up text-[.7rem]"></i> 12%</small>
-                    </span>
-                </div>
-
-                <!-- card 2 -->
-                <div
-                    class="flex-1 min-w-0 basis-0 max-lg:basis-[calc(50%-0.5rem)] max-sm:basis-full bg-nexora-card shadow-md px-4 py-3 rounded-xl">
-                    <span class="flex items-center gap-2">
-                        <i
-                            class="ri-alert-line bg-red-100 text-nexora-danger text-[1.2rem] w-9 h-9 shrink-0 flex items-center justify-center rounded-full"></i>
-                        <h3 class="font-[500] text-[.8rem]">High-Risk Alerts</h3>
-                    </span>
-                    <span class="flex flex-col ml-[2.9rem] -mt-1">
-                        <strong class="leading-6 tracking-wider text-[1.3rem]">23</strong>
-                        <small class="leading-5 tracking-wide text-[.8rem] text-nexora-danger font-[600]"><i
-                                class="fa-solid fa-arrow-up text-[.7rem]"></i> 5%</small>
-                    </span>
-                </div>
-
-                <!-- card 3 -->
-                <div
-                    class="flex-1 min-w-0 basis-0 max-lg:basis-[calc(50%-0.5rem)] max-sm:basis-full bg-nexora-card shadow-md px-4 py-3 rounded-xl">
-                    <span class="flex items-center gap-2">
-                        <i
-                            class="ri-search-line bg-cyan-100 text-cyan-500 text-[1.2rem] w-9 h-9 shrink-0 flex items-center justify-center rounded-full"></i>
-                        <h3 class="font-[500] text-[.8rem]">Screenings</h3>
-                    </span>
-                    <span class="flex flex-col ml-[2.9rem] -mt-1">
-                        <strong class="leading-6 tracking-wider text-[1.3rem]">8,761</strong>
-                        <small class="leading-5 tracking-wide text-[.8rem] text-green-500 font-[600]"><i
-                                class="fa-solid fa-arrow-up text-[.7rem]"></i> 8%</small>
-                    </span>
-                </div>
-
-                <!-- card 4 -->
-                <div
-                    class="flex-1 min-w-0 basis-0 max-lg:basis-[calc(50%-0.5rem)] max-sm:basis-full bg-nexora-card shadow-md px-4 py-3 rounded-xl">
-                    <span class="flex items-center gap-2">
-                        <i
-                            class="ri-check-line bg-green-100 text-nexora-success text-[1.2rem] w-9 h-9 shrink-0 flex items-center justify-center rounded-full"></i>
-                        <h3 class="font-[500] text-[.8rem]">Resolved Cases</h3>
-                    </span>
-                    <span class="flex flex-col ml-[2.9rem] -mt-1">
-                        <strong class="leading-6 tracking-wider text-[1.3rem]">472</strong>
-                        <small class="leading-5 tracking-wide text-[.8rem] text-green-500 font-[600]"><i
-                                class="fa-solid fa-arrow-up text-[.7rem]"></i> 15%</small>
-                    </span>
-                </div>
-            </div>
-
-            <!-- Chart + Watchlist -->
-            <div class="shrink-0 flex flex-row gap-4 h-[220px] max-lg:flex-col max-lg:h-auto">
-
-                <!-- Risk Activity Chart -->
-                <div
-                    class="flex-1 min-w-0 min-h-0 bg-nexora-card shadow-md rounded-xl px-4 py-3 flex flex-col overflow-hidden max-lg:flex-none max-lg:h-[210px]">
-
-                    <!-- Chart Header -->
-                    <div class="flex items-center justify-between shrink-0 mb-1">
-                        <h3 class="font-[600] text-[.9rem]">Risk Activity</h3>
-
-                        <select id="chartFilter"
-                            class="text-[.7rem] font-[500] border border-nexora-border rounded-lg px-2 py-1 outline-none bg-white text-nexora-heading cursor-pointer">
-                            <option value="7">Last 7 Days</option>
-                            <option value="30">Last 30 Days</option>
-                        </select>
-                    </div>
-
-                    <!-- Chart Canvas -->
-                    <div class="flex-1 min-h-0 relative">
-                        <canvas id="riskChart"></canvas>
-                    </div>
-
-                </div>
-
-
-                <!-- Watchlist -->
-                <div
-                    class="w-[400px] shrink-0 min-h-0 bg-nexora-card shadow-md rounded-xl px-4 py-3 flex flex-col max-lg:w-full">
-
-                    <!-- Header -->
-                    <div class="flex items-center justify-between shrink-0">
-                        <h3 class="font-[600] text-[.9rem]">Watchlist</h3>
-
-                        <a href="##" class="text-[.75rem] font-[500] text-nexora-primary">
-                            View All <i class="fa-solid fa-arrow-right text-[.65rem]"></i>
-                        </a>
-                    </div>
-
-                    <!-- Watchlist Items -->
-                    <ul class="flex-1 min-h-0 flex flex-col justify-around mt-1 max-lg:gap-3 max-lg:mt-3">
-
-                        <!-- Item 1 -->
-                        <li class="flex items-center justify-between border-b-1 border-gray-200 pb-3">
-                            <span class="flex items-center gap-2.5">
-                                <i
-                                    class="ri-building-line bg-slate-100 text-nexora-text w-8 h-8 flex items-center justify-center rounded-lg"></i>
-                                <span class="text-[.8rem] font-[500]">Acme Corporation</span>
-                            </span>
-
-                            <span class="text-[.7rem] font-[500] px-2.5 py-0.5 rounded-full bg-red-100 text-red-600">
-                                High
-                            </span>
-                        </li>
-
-                        <!-- Item 2 -->
-                        <li class="flex items-center justify-between border-b-1 border-gray-200 pb-3">
-                            <span class="flex items-center gap-2.5">
-                                <i
-                                    class="ri-building-line bg-slate-100 text-nexora-text w-8 h-8 flex items-center justify-center rounded-lg"></i>
-                                <span class="text-[.8rem] font-[500]">Global Tech Ltd</span>
-                            </span>
-
-                            <span
-                                class="text-[.7rem] font-[500] px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-600">
-                                Medium
-                            </span>
-                        </li>
-
-                        <!-- Item 3 -->
-                        <li class="flex items-center justify-between">
-                            <span class="flex items-center gap-2.5">
-                                <i
-                                    class="ri-building-line bg-slate-100 text-nexora-text w-8 h-8 flex items-center justify-center rounded-lg"></i>
-                                <span class="text-[.8rem] font-[500]">Universal Trading Co</span>
-                            </span>
-
-                            <span
-                                class="text-[.7rem] font-[500] px-2.5 py-0.5 rounded-full bg-green-100 text-green-600">
-                                Low
-                            </span>
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-            <!-- Recent Alerts -->
-            <div class="shrink-0 bg-nexora-card shadow-md rounded-xl px-4 py-2.5 flex flex-col">
-                <div class="shrink-0 flex items-center justify-between">
-                    <h3 class="font-[600] text-[.9rem]">Recent Alerts</h3>
-                    <a href="##" class="text-[.75rem] font-[500] text-nexora-primary">View All <i
-                            class="fa-solid fa-arrow-right text-[.65rem]"></i></a>
-                </div>
-
-                <div class="overflow-x-visible max-md:overflow-x-auto">
-                    <table class="w-full mt-1 text-left text-[.75rem] max-md:min-w-[560px]">
-                        <thead>
-                            <tr class="text-nexora-text border-b border-nexora-border">
-                                <th class="py-1 font-[500]">Date</th>
-                                <th class="py-1 font-[500]">Entity</th>
-                                <th class="py-1 font-[500]">Risk Level</th>
-                                <th class="py-1 font-[500]">Status</th>
-                                <th class="py-1 font-[500]">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="border-b border-nexora-border">
-                                <td class="py-1">Oct 29, 2025</td>
-                                <td class="py-1">Acme Corporation</td>
-                                <td class="py-1"><span
-                                        class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-600 font-[500]">High</span>
-                                </td>
-                                <td class="py-1"><span
-                                        class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-600 font-[500]">Open</span>
-                                </td>
-                                <td class="py-1"><a href="##" class="text-nexora-primary font-[500]">Review <i
-                                            class="fa-solid fa-arrow-right text-[.65rem]"></i></a></td>
-                            </tr>
-                            <tr class="border-b border-nexora-border">
-                                <td class="py-1">Oct 28, 2025</td>
-                                <td class="py-1">Global Tech Ltd</td>
-                                <td class="py-1"><span
-                                        class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-600 font-[500]">Medium</span>
-                                </td>
-                                <td class="py-1"><span
-                                        class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-600 font-[500]">Investigating</span>
-                                </td>
-                                <td class="py-1"><a href="##" class="text-nexora-primary font-[500]">Review <i
-                                            class="fa-solid fa-arrow-right text-[.65rem]"></i></a></td>
-                            </tr>
-                            <tr class="border-b border-nexora-border">
-                                <td class="py-1">Oct 27, 2025</td>
-                                <td class="py-1">Universal Trading Co</td>
-                                <td class="py-1"><span
-                                        class="px-2.5 py-0.5 rounded-full bg-green-100 text-green-600 font-[500]">Low</span>
-                                </td>
-                                <td class="py-1"><span
-                                        class="px-2.5 py-0.5 rounded-full bg-green-100 text-green-600 font-[500]">Resolved</span>
-                                </td>
-                                <td class="py-1"><a href="##" class="text-nexora-primary font-[500]">Review <i
-                                            class="fa-solid fa-arrow-right text-[.65rem]"></i></a></td>
-                            </tr>
-                            <!-- naye rows -->
-                            <tr class="border-b border-nexora-border">
-                                <td class="py-1">Oct 26, 2025</td>
-                                <td class="py-1">Northwind Traders</td>
-                                <td class="py-1"><span
-                                        class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-600 font-[500]">Medium</span>
-                                </td>
-                                <td class="py-1"><span
-                                        class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-600 font-[500]">Open</span>
-                                </td>
-                                <td class="py-1"><a href="##" class="text-nexora-primary font-[500]">Review <i
-                                            class="fa-solid fa-arrow-right text-[.65rem]"></i></a></td>
-                            </tr>
-                            <tr class="border-b border-nexora-border">
-                                <td class="py-1">Oct 25, 2025</td>
-                                <td class="py-1">Pioneer Holdings</td>
-                                <td class="py-1"><span
-                                        class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-600 font-[500]">High</span>
-                                </td>
-                                <td class="py-1"><span
-                                        class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-600 font-[500]">Investigating</span>
-                                </td>
-                                <td class="py-1"><a href="##" class="text-nexora-primary font-[500]">Review <i
-                                            class="fa-solid fa-arrow-right text-[.65rem]"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td class="py-1">Oct 24, 2025</td>
-                                <td class="py-1">Summit Logistics</td>
-                                <td class="py-1"><span
-                                        class="px-2.5 py-0.5 rounded-full bg-green-100 text-green-600 font-[500]">Low</span>
-                                </td>
-                                <td class="py-1"><span
-                                        class="px-2.5 py-0.5 rounded-full bg-green-100 text-green-600 font-[500]">Resolved</span>
-                                </td>
-                                <td class="py-1"><a href="##" class="text-nexora-primary font-[500]">Review <i
-                                            class="fa-solid fa-arrow-right text-[.65rem]"></i></a></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+          </span>
         </div>
+      </div>
+
+      <!-- Main Container (yahi scroll hota hai, scrollbar hidden) -->
+      <div class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-4 px-5 pt-4 pb-4 max-md:px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <!-- Title -->
+        <div class="shrink-0 text-nexora-dark">
+          <h1 class="text-[1.6rem] leading-tight font-[600] font-body">Welcome back, Abdullah!</h1>
+          <p class="ml-[2px] mt-0.5 font-[400] text-[0.9rem] text-nexora-text">Here's what's happening with your risk monitoring today.</p>
+        </div>
+
+        <!-- Four cards -->
+        <div class="shrink-0 flex flex-nowrap gap-4 max-lg:flex-wrap">
+          <!-- card 1 -->
+          <div class="flex-1 min-w-0 basis-0 max-lg:basis-[calc(50%-0.5rem)] max-sm:basis-full bg-nexora-card shadow-md px-4 py-3 rounded-xl">
+            <span class="flex items-center gap-2">
+              <i class="ri-shield-check-fill bg-green-100 text-nexora-success text-[1.2rem] w-9 h-9 shrink-0 flex items-center justify-center rounded-full"></i>
+              <h3 class="font-[500] text-[.8rem]">Monitored Entities</h3>
+            </span>
+            <span class="flex flex-col ml-[2.9rem] -mt-1">
+              <strong class="leading-6 tracking-wider text-[1.3rem]">1,248</strong>
+              <small class="leading-5 tracking-wide text-[.8rem] text-green-500 font-[600]">
+                <i class="fa-solid fa-arrow-up text-[.7rem]"></i>
+                12%
+              </small>
+            </span>
+          </div>
+
+          <!-- card 2 -->
+          <div class="flex-1 min-w-0 basis-0 max-lg:basis-[calc(50%-0.5rem)] max-sm:basis-full bg-nexora-card shadow-md px-4 py-3 rounded-xl">
+            <span class="flex items-center gap-2">
+              <i class="ri-alert-line bg-red-100 text-nexora-danger text-[1.2rem] w-9 h-9 shrink-0 flex items-center justify-center rounded-full"></i>
+              <h3 class="font-[500] text-[.8rem]">High-Risk Alerts</h3>
+            </span>
+            <span class="flex flex-col ml-[2.9rem] -mt-1">
+              <strong class="leading-6 tracking-wider text-[1.3rem]">23</strong>
+              <small class="leading-5 tracking-wide text-[.8rem] text-nexora-danger font-[600]">
+                <i class="fa-solid fa-arrow-up text-[.7rem]"></i>
+                5%
+              </small>
+            </span>
+          </div>
+
+          <!-- card 3 -->
+          <div class="flex-1 min-w-0 basis-0 max-lg:basis-[calc(50%-0.5rem)] max-sm:basis-full bg-nexora-card shadow-md px-4 py-3 rounded-xl">
+            <span class="flex items-center gap-2">
+              <i class="ri-search-line bg-cyan-100 text-cyan-500 text-[1.2rem] w-9 h-9 shrink-0 flex items-center justify-center rounded-full"></i>
+              <h3 class="font-[500] text-[.8rem]">Screenings</h3>
+            </span>
+            <span class="flex flex-col ml-[2.9rem] -mt-1">
+              <strong class="leading-6 tracking-wider text-[1.3rem]">8,761</strong>
+              <small class="leading-5 tracking-wide text-[.8rem] text-green-500 font-[600]">
+                <i class="fa-solid fa-arrow-up text-[.7rem]"></i>
+                8%
+              </small>
+            </span>
+          </div>
+
+          <!-- card 4 -->
+          <div class="flex-1 min-w-0 basis-0 max-lg:basis-[calc(50%-0.5rem)] max-sm:basis-full bg-nexora-card shadow-md px-4 py-3 rounded-xl">
+            <span class="flex items-center gap-2">
+              <i class="ri-check-line bg-green-100 text-nexora-success text-[1.2rem] w-9 h-9 shrink-0 flex items-center justify-center rounded-full"></i>
+              <h3 class="font-[500] text-[.8rem]">Resolved Cases</h3>
+            </span>
+            <span class="flex flex-col ml-[2.9rem] -mt-1">
+              <strong class="leading-6 tracking-wider text-[1.3rem]">472</strong>
+              <small class="leading-5 tracking-wide text-[.8rem] text-green-500 font-[600]">
+                <i class="fa-solid fa-arrow-up text-[.7rem]"></i>
+                15%
+              </small>
+            </span>
+          </div>
+        </div>
+
+        <!-- Chart + Watchlist -->
+        <div class="shrink-0 flex flex-row gap-4 h-[220px] max-lg:flex-col max-lg:h-auto">
+          <!-- Risk Activity Chart -->
+          <div class="flex-1 min-w-0 min-h-0 bg-nexora-card shadow-md rounded-xl px-4 py-3 flex flex-col overflow-hidden max-lg:flex-none max-lg:h-[210px]">
+            <!-- Chart Header -->
+            <div class="flex items-center justify-between shrink-0 mb-1">
+              <h3 class="font-[600] text-[.9rem]">Risk Activity</h3>
+
+              <select id="chartFilter" class="text-[.7rem] font-[500] border border-nexora-border rounded-lg px-2 py-1 outline-none bg-white text-nexora-heading cursor-pointer">
+                <option value="7">Last 7 Days</option>
+                <option value="30">Last 30 Days</option>
+              </select>
+            </div>
+
+            <!-- Chart Canvas -->
+            <div class="flex-1 min-h-0 relative">
+              <canvas id="riskChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Watchlist -->
+          <div class="w-[400px] shrink-0 min-h-0 bg-nexora-card shadow-md rounded-xl px-4 py-3 flex flex-col max-lg:w-full">
+            <!-- Header -->
+            <div class="flex items-center justify-between shrink-0">
+              <h3 class="font-[600] text-[.9rem]">Watchlist</h3>
+
+              <a href="##" class="text-[.75rem] font-[500] text-nexora-primary">
+                View All
+                <i class="fa-solid fa-arrow-right text-[.65rem]"></i>
+              </a>
+            </div>
+
+            <!-- Watchlist Items -->
+            <ul class="flex-1 min-h-0 flex flex-col justify-around mt-1 max-lg:gap-3 max-lg:mt-3">
+              <!-- Item 1 -->
+              <li class="flex items-center justify-between border-b-1 border-gray-200 pb-3">
+                <span class="flex items-center gap-2.5">
+                  <i class="ri-building-line bg-slate-100 text-nexora-text w-8 h-8 flex items-center justify-center rounded-lg"></i>
+                  <span class="text-[.8rem] font-[500]">Acme Corporation</span>
+                </span>
+
+                <span class="text-[.7rem] font-[500] px-2.5 py-0.5 rounded-full bg-red-100 text-red-600">High</span>
+              </li>
+
+              <!-- Item 2 -->
+              <li class="flex items-center justify-between border-b-1 border-gray-200 pb-3">
+                <span class="flex items-center gap-2.5">
+                  <i class="ri-building-line bg-slate-100 text-nexora-text w-8 h-8 flex items-center justify-center rounded-lg"></i>
+                  <span class="text-[.8rem] font-[500]">Global Tech Ltd</span>
+                </span>
+
+                <span class="text-[.7rem] font-[500] px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-600">Medium</span>
+              </li>
+
+              <!-- Item 3 -->
+              <li class="flex items-center justify-between">
+                <span class="flex items-center gap-2.5">
+                  <i class="ri-building-line bg-slate-100 text-nexora-text w-8 h-8 flex items-center justify-center rounded-lg"></i>
+                  <span class="text-[.8rem] font-[500]">Universal Trading Co</span>
+                </span>
+
+                <span class="text-[.7rem] font-[500] px-2.5 py-0.5 rounded-full bg-green-100 text-green-600">Low</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Recent Alerts -->
+        <div class="shrink-0 bg-nexora-card shadow-md rounded-xl px-4 py-2.5 flex flex-col">
+          <div class="shrink-0 flex items-center justify-between">
+            <h3 class="font-[600] text-[.9rem]">Recent Alerts</h3>
+            <a href="##" class="text-[.75rem] font-[500] text-nexora-primary">
+              View All
+              <i class="fa-solid fa-arrow-right text-[.65rem]"></i>
+            </a>
+          </div>
+
+          <div class="overflow-x-visible max-md:overflow-x-auto">
+            <table class="w-full mt-1 text-left text-[.75rem] max-md:min-w-[560px]">
+              <thead>
+                <tr class="text-nexora-text border-b border-nexora-border">
+                  <th class="py-1 font-[500]">Date</th>
+                  <th class="py-1 font-[500]">Entity</th>
+                  <th class="py-1 font-[500]">Risk Level</th>
+                  <th class="py-1 font-[500]">Status</th>
+                  <th class="py-1 font-[500]">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-nexora-border">
+                  <td class="py-1">Oct 29, 2025</td>
+                  <td class="py-1">Acme Corporation</td>
+                  <td class="py-1"><span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-600 font-[500]">High</span></td>
+                  <td class="py-1"><span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-600 font-[500]">Open</span></td>
+                  <td class="py-1">
+                    <a href="##" class="text-nexora-primary font-[500]">
+                      Review
+                      <i class="fa-solid fa-arrow-right text-[.65rem]"></i>
+                    </a>
+                  </td>
+                </tr>
+                <tr class="border-b border-nexora-border">
+                  <td class="py-1">Oct 28, 2025</td>
+                  <td class="py-1">Global Tech Ltd</td>
+                  <td class="py-1"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-600 font-[500]">Medium</span></td>
+                  <td class="py-1"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-600 font-[500]">Investigating</span></td>
+                  <td class="py-1">
+                    <a href="##" class="text-nexora-primary font-[500]">
+                      Review
+                      <i class="fa-solid fa-arrow-right text-[.65rem]"></i>
+                    </a>
+                  </td>
+                </tr>
+                <tr class="border-b border-nexora-border">
+                  <td class="py-1">Oct 27, 2025</td>
+                  <td class="py-1">Universal Trading Co</td>
+                  <td class="py-1"><span class="px-2.5 py-0.5 rounded-full bg-green-100 text-green-600 font-[500]">Low</span></td>
+                  <td class="py-1"><span class="px-2.5 py-0.5 rounded-full bg-green-100 text-green-600 font-[500]">Resolved</span></td>
+                  <td class="py-1">
+                    <a href="##" class="text-nexora-primary font-[500]">
+                      Review
+                      <i class="fa-solid fa-arrow-right text-[.65rem]"></i>
+                    </a>
+                  </td>
+                </tr>
+                <!-- naye rows -->
+                <tr class="border-b border-nexora-border">
+                  <td class="py-1">Oct 26, 2025</td>
+                  <td class="py-1">Northwind Traders</td>
+                  <td class="py-1"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-600 font-[500]">Medium</span></td>
+                  <td class="py-1"><span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-600 font-[500]">Open</span></td>
+                  <td class="py-1">
+                    <a href="##" class="text-nexora-primary font-[500]">
+                      Review
+                      <i class="fa-solid fa-arrow-right text-[.65rem]"></i>
+                    </a>
+                  </td>
+                </tr>
+                <tr class="border-b border-nexora-border">
+                  <td class="py-1">Oct 25, 2025</td>
+                  <td class="py-1">Pioneer Holdings</td>
+                  <td class="py-1"><span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-600 font-[500]">High</span></td>
+                  <td class="py-1"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-600 font-[500]">Investigating</span></td>
+                  <td class="py-1">
+                    <a href="##" class="text-nexora-primary font-[500]">
+                      Review
+                      <i class="fa-solid fa-arrow-right text-[.65rem]"></i>
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-1">Oct 24, 2025</td>
+                  <td class="py-1">Summit Logistics</td>
+                  <td class="py-1"><span class="px-2.5 py-0.5 rounded-full bg-green-100 text-green-600 font-[500]">Low</span></td>
+                  <td class="py-1"><span class="px-2.5 py-0.5 rounded-full bg-green-100 text-green-600 font-[500]">Resolved</span></td>
+                  <td class="py-1">
+                    <a href="##" class="text-nexora-primary font-[500]">
+                      Review
+                      <i class="fa-solid fa-arrow-right text-[.65rem]"></i>
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="dashboard.js"></script>
     <script type="module" src="firebase-3.js"></script>
-
-</body>
-
+  </body>
 </html>

@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sign In</title>
+    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon" />
     <!-- Icons -->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
     <!-- Tailwind CSS -->
@@ -15,13 +15,13 @@
 
     <!-- Fonts and Colors -->
     <style type="text/tailwindcss">
-        @import "tailwindcss";
-    @custom-variant hover (&:hover);
+      @import "tailwindcss";
+      @custom-variant hover (&:hover);
 
-    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
-    @import url("https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&display=swap");
 
-    @theme {
+      @theme {
         --font-heading: "Syne", sans-serif;
         --font-body: "Poppins", sans-serif;
         --color-nexora-dark: #0f172a;
@@ -38,125 +38,124 @@
         --color-nexora-danger: #ef4444;
       }
     </style>
-</head>
+  </head>
 
-<body class="select-none font-body">
+  <body class="select-none font-body">
     <!-- Loader -->
-    <div id="loader"
-        class="fixed inset-0 flex flex-col gap-3 items-center justify-center z-[9999] bg-nexora-dark transition-opacity duration-700 ease-in-out">
-        <div
-            class="w-15 h-15 border-5 border-nexora-muted border-t-nexora-primary rounded-full shadow-sm shadow-nexora-primary animate-spin">
-        </div>
-        <div class="text-nexora-card text-[1.1rem] font-bold tracking-wider animate-pulse">PLease wait..</div>
+    <div id="loader" class="fixed inset-0 flex flex-col gap-3 items-center justify-center z-[9999] bg-nexora-dark transition-opacity duration-700 ease-in-out">
+      <div class="w-15 h-15 border-5 border-nexora-muted border-t-nexora-primary rounded-full shadow-sm shadow-nexora-primary animate-spin"></div>
+      <div class="text-nexora-card text-[1.1rem] font-bold tracking-wider animate-pulse">PLease wait..</div>
     </div>
     <!-- Main Container -->
     <div
-        class="flex justify-between max-sm:justify-center max-lg:flex-col max-lg:gap-8 min-h-screen px-30 max-xl:px-10 max-md:px-4 py-10 max-md:py-6 bg-[url('images/sign-in-bg.jfif')] bg-center bg-no-repeat bg-cover">
-        <!-- Left Content -->
-        <div class="flex-1 max-lg:flex-none max-lg:w-full">
-            <!-- Brand Logo -->
-            <div class="flex items-center gap-2 text-nexora-dark flex-1 mb-10">
-                <img class="w-9" src="images/logo.png" alt="Logo" />
-                <h2 class="font-[700] text-[1.9rem] tracking-wide">NEXORA</h2>
-            </div>
-
-            <!-- Title -->
-            <div class="text-nexora-dark font-heading mb-10 max-md:mb-6 max-lg:text-center">
-                <h1 class="text-[3.5rem] max-lg:text-[3rem] max-md:text-[2.2rem] font-bold mb-3">Welcome Back</h1>
-                <p class="text-[1.4rem] max-md:text-[1.05rem] tracking-wide font-[400] ml-1">Sign in to access your
-                    account <br>
-                    and continue monitoring risks.
-                </p>
-            </div>
-
-            <div class="max-lg:flex max-lg:justify-center">
-                <img src="images/sign-in.png" alt="lock" class="w-96 max-lg:w-72 max-sm:hidden">
-            </div>
+      class="flex justify-between max-sm:justify-center max-lg:flex-col max-lg:gap-8 min-h-screen px-30 max-xl:px-10 max-md:px-4 py-10 max-md:py-6 bg-[url('images/sign-in-bg.jfif')] bg-center bg-no-repeat bg-cover">
+      <!-- Left Content -->
+      <div class="flex-1 max-lg:flex-none max-lg:w-full">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-2 text-nexora-dark flex-1 mb-10">
+          <img class="w-9" src="images/logo.png" alt="Logo" />
+          <h2 class="font-[700] text-[1.9rem] tracking-wide">NEXORA</h2>
         </div>
 
-        <!-- Right Content -->
-        <div class="flex-1 flex flex-col justify-center items-end max-lg:items-center">
-            <div
-                class="bg-nexora-card px-10 py-7 max-md:px-5 max-md:py-6 rounded-2xl shadow-xl w-[32rem] max-lg:w-full max-lg:max-w-md flex flex-col justify-start items-start">
-                <!-- Title -->
-                <div class="text-nexora-dark">
-                    <h2 class="text-[2rem] font-bold mb-1">Sign In</h2>
-                    <p class="text-[0.95rem] text-gray-500 font-[400] mb-4">Enter your credentials to continue</p>
-                </div>
-
-                <form id="form" novalidate class="w-full">
-                    <!-- Email Input -->
-                    <div
-                        class="flex items-center gap-3 w-full border border-gray-200 rounded-lg px-3 py-3 focus-within:border-nexora-primary transition">
-                        <i class="fa-regular fa-envelope text-[1.1rem] text-gray-500"></i>
-                        <input type="email" name="email" autocomplete="email" placeholder="Email address" id="userEmail"
-                            required
-                            class="w-full outline-none text-[0.95rem] placeholder:text-[0.95rem] placeholder:text-gray-400">
-                    </div>
-                    <div id="emailMsg"
-                        class="hidden ml-1 text-xs text-red-500 mt-1 transition duration-300 starting:opacity-0 starting:-translate-y-1">
-                        Please enter a valid email address.
-                    </div>
-
-                    <!-- Password Input -->
-                    <div
-                        class="flex items-center gap-3 w-full border border-gray-200 rounded-lg px-3 py-3 mt-5 focus-within:border-nexora-primary transition">
-                        <i class="ri-lock-line text-[1.1rem] text-gray-500"></i>
-                        <input type="password" name="password" autocomplete="current-password" placeholder="Password"
-                            id="userPass" required
-                            class="w-full outline-none text-[0.95rem] placeholder:text-[0.95rem] placeholder:text-gray-400">
-                        <i id="eyeOpen"
-                            class="fa-regular fa-eye text-[1.1rem] hidden! text-gray-500 mr-1 cursor-pointer hover:text-nexora-primary transition"></i>
-                        <i id="eyeClose"
-                            class="fa-regular fa-eye-slash text-[1.1rem] text-gray-500 mr-1 cursor-pointer hover:text-nexora-primary transition"></i>
-                    </div>
-                    <div id="passMsg"
-                        class="hidden ml-1 text-xs text-red-500 mt-1 transition duration-300 starting:opacity-0 starting:-translate-y-1">
-                        password must be at least 8
-                        characters.</div>
-
-                    <!-- CheckBox Input or Forget pass-->
-                    <div class="flex items-center justify-between mt-4 ml-1">
-                        <label for="checkbox" class="flex items-center gap-2 text-sm text-nexora-dark cursor-pointer">
-                            <input type="checkbox" id="checkbox" class="w-4 h-4 accent-nexora-primary cursor-pointer">
-                            <span>Remember me</span>
-                        </label>
-                        <a href="#" class="text-sm font-medium text-[#0d8a76] hover:underline">Forgot password?</a>
-                    </div>
-                    <div id="checkMsg"
-                        class="hidden ml-1 text-xs text-red-500 mt-1 transition duration-300 starting:opacity-0 starting:-translate-y-1">
-                        Please check this box to continue.
-                    </div>
-
-                    <!-- Sign in button -->
-                    <button type="submit"
-                        class="w-full mt-5 py-2.5 rounded-lg bg-[#0d8a76] text-white font-semibold flex items-center justify-center gap-2 hover:bg-[#0b7a69] transition duration-300 cursor-pointer">Sign
-                        In <i class="fa-solid fa-arrow-right"></i></button>
-                </form>
-
-                <!-- Or Divider -->
-                <div class="flex items-center gap-3 w-full my-4">
-                    <span class="flex-1 h-px bg-gray-300"></span>
-                    <p class="text-sm text-gray-500">or</p>
-                    <span class="flex-1 h-px bg-gray-300"></span>
-                </div>
-
-                <!-- Continue with google -->
-                <a href="#" id="googleBtn"
-                    class="w-full flex items-center justify-center gap-2 border border-gray-300 rounded-lg py-2.5 font-medium text-nexora-dark hover:bg-gray-50 transition duration-300">
-                    <img src="images/google icon.png" alt="google-icon" class="w-6">
-                    <p>Continue with Google</p>
-                </a>
-
-                <!-- create account -->
-                <p class="w-full text-center text-sm text-nexora-text mt-4">Don't have an account? <a
-                        href="create-account.html" class="font-semibold text-[#0d8a76] hover:underline">Create
-                        account</a></p>
-            </div>
+        <!-- Title -->
+        <div class="text-nexora-dark font-heading mb-10 max-md:mb-6 max-lg:text-center">
+          <h1 class="text-[3.5rem] max-lg:text-[3rem] max-md:text-[2.2rem] font-bold mb-3">Welcome Back</h1>
+          <p class="text-[1.4rem] max-md:text-[1.05rem] tracking-wide font-[400] ml-1">
+            Sign in to access your account
+            <br />
+            and continue monitoring risks.
+          </p>
         </div>
+
+        <div class="max-lg:flex max-lg:justify-center">
+          <img src="images/sign-in.png" alt="lock" class="w-96 max-lg:w-72 max-sm:hidden" />
+        </div>
+      </div>
+
+      <!-- Right Content -->
+      <div class="flex-1 flex flex-col justify-center items-end max-lg:items-center">
+        <div class="bg-nexora-card px-10 py-7 max-md:px-5 max-md:py-6 rounded-2xl shadow-xl w-[32rem] max-lg:w-full max-lg:max-w-md flex flex-col justify-start items-start">
+          <!-- Title -->
+          <div class="text-nexora-dark">
+            <h2 class="text-[2rem] font-bold mb-1">Sign In</h2>
+            <p class="text-[0.95rem] text-gray-500 font-[400] mb-4">Enter your credentials to continue</p>
+          </div>
+
+          <form id="form" novalidate class="w-full">
+            <!-- Email Input -->
+            <div class="flex items-center gap-3 w-full border border-gray-200 rounded-lg px-3 py-3 focus-within:border-nexora-primary transition">
+              <i class="fa-regular fa-envelope text-[1.1rem] text-gray-500"></i>
+              <input
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="Email address"
+                id="userEmail"
+                required
+                class="w-full outline-none text-[0.95rem] placeholder:text-[0.95rem] placeholder:text-gray-400" />
+            </div>
+            <div id="emailMsg" class="hidden ml-1 text-xs text-red-500 mt-1 transition duration-300 starting:opacity-0 starting:-translate-y-1">Please enter a valid email address.</div>
+
+            <!-- Password Input -->
+            <div class="flex items-center gap-3 w-full border border-gray-200 rounded-lg px-3 py-3 mt-5 focus-within:border-nexora-primary transition">
+              <i class="ri-lock-line text-[1.1rem] text-gray-500"></i>
+              <input
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="Password"
+                id="userPass"
+                required
+                class="w-full outline-none text-[0.95rem] placeholder:text-[0.95rem] placeholder:text-gray-400" />
+              <i id="eyeOpen" class="fa-regular fa-eye text-[1.1rem] hidden! text-gray-500 mr-1 cursor-pointer hover:text-nexora-primary transition"></i>
+              <i id="eyeClose" class="fa-regular fa-eye-slash text-[1.1rem] text-gray-500 mr-1 cursor-pointer hover:text-nexora-primary transition"></i>
+            </div>
+            <div id="passMsg" class="hidden ml-1 text-xs text-red-500 mt-1 transition duration-300 starting:opacity-0 starting:-translate-y-1">password must be at least 8 characters.</div>
+
+            <!-- CheckBox Input or Forget pass-->
+            <div class="flex items-center justify-between mt-4 ml-1">
+              <label for="checkbox" class="flex items-center gap-2 text-sm text-nexora-dark cursor-pointer">
+                <input type="checkbox" id="checkbox" class="w-4 h-4 accent-nexora-primary cursor-pointer" />
+                <span>Remember me</span>
+              </label>
+              <a href="#" class="text-sm font-medium text-[#0d8a76] hover:underline">Forgot password?</a>
+            </div>
+            <div id="checkMsg" class="hidden ml-1 text-xs text-red-500 mt-1 transition duration-300 starting:opacity-0 starting:-translate-y-1">Please check this box to continue.</div>
+
+            <!-- Sign in button -->
+            <button
+              type="submit"
+              class="w-full mt-5 py-2.5 rounded-lg bg-[#0d8a76] text-white font-semibold flex items-center justify-center gap-2 hover:bg-[#0b7a69] transition duration-300 cursor-pointer">
+              Sign In
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <!-- Or Divider -->
+          <div class="flex items-center gap-3 w-full my-4">
+            <span class="flex-1 h-px bg-gray-300"></span>
+            <p class="text-sm text-gray-500">or</p>
+            <span class="flex-1 h-px bg-gray-300"></span>
+          </div>
+
+          <!-- Continue with google -->
+          <a
+            href="#"
+            id="googleBtn"
+            class="w-full flex items-center justify-center gap-2 border border-gray-300 rounded-lg py-2.5 font-medium text-nexora-dark hover:bg-gray-50 transition duration-300">
+            <img src="images/google icon.png" alt="google-icon" class="w-6" />
+            <p>Continue with Google</p>
+          </a>
+
+          <!-- create account -->
+          <p class="w-full text-center text-sm text-nexora-text mt-4">
+            Don't have an account?
+            <a href="create-account.html" class="font-semibold text-[#0d8a76] hover:underline">Create account</a>
+          </p>
+        </div>
+      </div>
     </div>
     <script src="sign-in.js"></script>
     <script type="module" src="firebase-1.js"></script>
-</body>
-
+  </body>
 </html>
